@@ -18,7 +18,7 @@ This initiative was born in the aftermath of the June 2023 popular uprisings, br
 
 ## Tech Stack
 
-- **Frontend Framework**: [Nuxt.js 3](https://nuxt.com/) (Vue.js)
+- **Frontend Framework**: [Nuxt 4](https://nuxt.com/) (Vue 3)
 - **UI/Styling**: [TailwindCSS](https://tailwindcss.com/)
 - **Data Visualization**: [Chart.js](https://www.chartjs.org/) with Vue-Chart-3
 - **Maps**: [Leaflet](https://leafletjs.com/) with Vue-Leaflet
@@ -30,7 +30,7 @@ This initiative was born in the aftermath of the June 2023 popular uprisings, br
 
 ### Prerequisites
 
-- Node.js (v16 or later)
+- Node.js (v20 or later, required by Nuxt 4)
 - npm or yarn
 
 ### Installation
@@ -48,10 +48,13 @@ npm install
 yarn install
 ```
 
-3. Create a `.env` file in the root directory with the following variables:
+3. Create a `.env` file in the root directory (copy `.env.example`):
+```bash
+cp .env.example .env
+```
 ```
 DIRECTUS_URL=your_directus_api_url
-DIRECTUS_TOKEN=your_directus_api_token
+DIRECTUS_TOKEN=your_directus_read_only_token
 GOOGLE_ANALYTICS_ID=your_ga_id
 USE_LOCAL_DATA=false
 ```
@@ -65,7 +68,7 @@ yarn dev
 
 ### Development with Local Data
 
-For contributors who want to develop without connecting to the API, the project includes local JSON data files in the `assets/data` directory:
+For contributors who want to develop without connecting to the API, the project includes local JSON data files in the `app/assets/data` directory:
 
 - `cartografree_victimes.json`: Contains victim data
 - `cartografree_temoignages.json`: Contains testimony data
@@ -76,6 +79,24 @@ To use these local files instead of making API calls:
 2. Restart the development server
 
 This allows you to work on the project without needing API credentials, making it easier for open-source contributors to get started.
+
+## Project Structure
+
+Since the Nuxt 4 migration, the application source lives in `app/` (the Nuxt 4 default `srcDir`):
+
+```
+app/
+  app.vue
+  assets/data/     # local JSON fallback data
+  layouts/
+  pages/
+  plugins/
+  stores/          # Pinia stores
+public/            # static files (served as-is)
+nuxt.config.ts
+```
+
+The `~` and `@` aliases now point to `app/`.
 
 ## Deployment
 
