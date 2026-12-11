@@ -261,7 +261,6 @@ import { useVictimesStore } from '~/stores/victimes'
 import { computed, ref, onMounted } from 'vue'
 import dayjs from 'dayjs'
 import 'dayjs/locale/fr'
-import { useHead } from 'unhead'
 
 const config = useRuntimeConfig()
 const store = useVictimesStore()
@@ -269,7 +268,7 @@ const vueMode = ref('grid')
 
 // Méta-tags SEO spécifiques à la page de liste des victimes
 useHead({
-  title: 'Liste des victimes - CartograFreeSenegal',
+  title: 'Liste des victimes',
   meta: [
     { name: 'description', content: 'Liste complète des victimes de la répression des manifestations politiques au Sénégal entre mars 2021 et février 2024. Découvrez leurs profils et leurs histoires.' },
     { name: 'keywords', content: 'victimes, Sénégal, manifestations, répression, liste, profils, mémorial' },

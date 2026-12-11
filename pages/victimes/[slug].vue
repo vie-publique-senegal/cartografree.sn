@@ -372,7 +372,7 @@
   useHead(() => {
     if (!victime.value) {
       return {
-        title: 'Victime non trouvée - CartograFreeSenegal',
+        title: 'Victime non trouvée',
         meta: [
           { name: 'description', content: 'Information sur la victime non trouvée - CartograFreeSenegal' }
         ]
@@ -394,7 +394,7 @@
     const canonicalUrl = process.client ? window.location.href : `${baseUrl}/victimes/${slug}`
 
     return {
-      title: `${victime.value.prenom_nom} - Victime - CartograFreeSenegal`,
+      title: `${victime.value.prenom_nom} - Victime`,
       meta: [
         // Méta-tags standards pour le SEO
         { name: 'description', content: description },

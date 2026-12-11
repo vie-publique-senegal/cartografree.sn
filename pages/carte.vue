@@ -62,7 +62,6 @@
   import { LMap, LTileLayer, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
   import 'leaflet/dist/leaflet.css'
   import { computed, onMounted } from 'vue'
-  import { useHead } from 'unhead'
   
   interface Point {
     type: 'Point'
@@ -88,7 +87,7 @@
   
   // Méta-tags SEO spécifiques à la page de carte
   useHead({
-    title: 'Carte des victimes - CartograFreeSenegal',
+    title: 'Carte des victimes',
     meta: [
       { name: 'description', content: 'Carte interactive des victimes de la répression des manifestations politiques au Sénégal. Visualisez la répartition géographique des victimes à travers le pays.' },
       { name: 'keywords', content: 'carte, victimes, Sénégal, manifestations, répression, géolocalisation, répartition géographique' },

@@ -87,7 +87,6 @@
 </template>
 
 <script setup lang="ts">
-import { useHead } from 'unhead'
 
 // Ajouter un schéma JSON-LD pour améliorer le référencement
 useHead({

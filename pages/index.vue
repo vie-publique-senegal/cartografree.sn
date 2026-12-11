@@ -257,7 +257,6 @@ import 'dayjs/locale/fr'
 import { LMap, LTileLayer, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { computed } from 'vue'
-import { useHead } from 'unhead'
 
 interface Temoignage {
   id: number
@@ -289,6 +288,7 @@ const temoignagesStore = useTemoignagesStore()
 // Méta-tags SEO spécifiques à la page d'accueil
 useHead({
   title: 'CartograFreeSenegal - Mémorial des victimes des manifestations au Sénégal',
+  titleTemplate: '%s', // titre complet, sans le suffixe ajouté par le module SEO
   meta: [
     { name: 'description', content: 'Mémorial digital des victimes de la répression des manifestations politiques au Sénégal entre mars 2021 et février 2024. Découvrez les profils, statistiques et témoignages.' },
     { name: 'keywords', content: 'Sénégal, victimes, manifestations, répression, mémorial, cartographie, témoignages, statistiques' },

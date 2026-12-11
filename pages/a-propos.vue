@@ -37,11 +37,10 @@
 </template>
 
 <script setup>
-import { useHead } from 'unhead'
 
 // Méta-tags SEO spécifiques à la page À propos
 useHead({
-  title: 'À propos - CartograFreeSenegal',
+  title: 'À propos',
   meta: [
     { name: 'description', content: 'CartograFreeSenegal est une initiative citoyenne documentant les décès liés à la répression des manifestations politiques au Sénégal. Découvrez notre méthodologie et notre mission.' },
     { name: 'keywords', content: 'CartograFreeSenegal, initiative citoyenne, méthodologie, documentation, victimes, manifestations, Sénégal, témoignages' },
