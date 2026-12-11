@@ -19,14 +19,20 @@
             <l-marker
               v-for="victime in victimesGeoreferencees"
               :key="victime.id"
-              :lat-lng="[victime.localisation.coordinates[1], victime.localisation.coordinates[0]]">
+              :lat-lng="[victime.localisation.coordinates[1], victime.localisation.coordinates[0]]"
+              @popupopen="marquerPopupOuvert(victime.id)">
               <l-popup :options="{ maxWidth: 300, className: 'custom-popup' }">
                 <div class="w-full cursor-pointer" @click="navigateToVictime(victime)">
                   <div class="relative aspect-[3/2]">
-                    <img 
-                      :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/unknown_member.webp'" 
+                    <!-- Photo chargée seulement à l'ouverture du popup (évite de télécharger toutes les photos de la carte) -->
+                    <VictimePhoto
+                      v-if="popupsOuverts.has(victime.id)"
+                      :photo="victime.photo_principale"
                       :alt="victime.prenom_nom"
-                      class="w-full h-full object-cover rounded-lg">
+                      fallback="/unknown_member.webp"
+                      sizes="300px"
+                      class="w-full h-full object-cover rounded-lg" />
+                    <div v-else class="w-full h-full rounded-lg bg-neutral-800" />
                   </div>
                   <div class="mt-3 space-y-1">
                     <h3 class="text-white font-bold text-base">{{ victime.prenom_nom }}</h3>
@@ -61,7 +67,7 @@
   import 'dayjs/locale/fr'
   import { LMap, LTileLayer, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
   import 'leaflet/dist/leaflet.css'
-  import { computed, onMounted } from 'vue'
+  import { computed, onMounted, ref } from 'vue'
   
   interface Point {
     type: 'Point'
@@ -82,8 +88,13 @@
     localisation?: Point
   }
   
-  const config = useRuntimeConfig()
   const store = useVictimesStore()
+
+  // Popups de carte déjà ouverts : leur photo n'est chargée qu'à la première ouverture
+  const popupsOuverts = ref(new Set<number>())
+  const marquerPopupOuvert = (id: number) => {
+    if (!popupsOuverts.value.has(id)) popupsOuverts.value = new Set(popupsOuverts.value).add(id)
+  }
   
   // Méta-tags SEO spécifiques à la page de carte
   useHead({

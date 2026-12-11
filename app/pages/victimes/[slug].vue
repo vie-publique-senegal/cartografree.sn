@@ -17,7 +17,7 @@
         <template v-else-if="victime">
           <!-- Données structurées pour WhatsApp -->
           <span v-if="victime.photo_principale" itemscope itemtype="http://schema.org/ImageObject" class="hidden">
-            <link itemprop="url" :href="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/anonyme.png'" />
+            <link itemprop="url" :href="victime.photo_principale ? `/api/assets/${victime.photo_principale}?width=1200&format=jpg&quality=80&withoutEnlargement=true` : '/anonyme.png'" />
           </span>
           
           <!-- En-tête avec photo et informations principales -->
@@ -30,16 +30,22 @@
                 <div :class="`overflow-hidden rounded-tl-2xl rounded-bl-2xl md:rounded-bl-none md:rounded-tr-none border-2 ${getBorderColorClass}`">
                   <!-- Version mobile: hauteur limitée -->
                   <div class="block md:hidden">
-                    <img :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/anonyme.png'" 
+                    <VictimePhoto
+                        :photo="victime.photo_principale"
                         :alt="victime.prenom_nom"
-                        class="w-full max-h-80 object-contain">
+                        sizes="480px"
+                        loading="eager"
+                        class="w-full max-h-80 object-contain" />
                   </div>
                   
                   <!-- Version desktop: hauteur complète avec proportions préservées -->
                   <div class="hidden md:block h-full">
-                    <img :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/anonyme.png'" 
+                    <VictimePhoto
+                        :photo="victime.photo_principale"
                         :alt="victime.prenom_nom"
-                        class="w-full max-h-80 object-contain bg-neutral-900">
+                        sizes="480px"
+                        loading="eager"
+                        class="w-full max-h-80 object-contain bg-neutral-900" />
                   </div>
                 </div>
               </div>
@@ -254,7 +260,6 @@
     temoignages?: Temoignage[]
   }
   
-  const config = useRuntimeConfig()
   const store = useVictimesStore()
   const temoignagesStore = useTemoignagesStore()
   const route = useRoute()
@@ -281,7 +286,8 @@
       loading.value = false
     } catch (err) {
       loading.value = false
-      error.value = err instanceof Error ? err.message : 'Une erreur est survenue lors du chargement des données'
+      console.error('Erreur lors du chargement de la fiche victime :', err)
+      error.value = 'Une erreur est survenue lors du chargement des données. Veuillez réessayer plus tard.'
     }
   })
   
@@ -333,7 +339,7 @@
   
   // Fonction pour partager sur les réseaux sociaux
   const partager = (reseau: 'facebook' | 'twitter' | 'whatsapp') => {
-    if (!process.client) return
+    if (!import.meta.client) return
     
     const baseUrl = window.location.origin
     const pageUrl = `${baseUrl}/victimes/${slug}`
@@ -380,10 +386,10 @@
     }
 
     // URL de base pour les images
-    const baseUrl = process.client ? window.location.origin : 'https://cartografree.sn'
+    const baseUrl = import.meta.client ? window.location.origin : 'https://cartografree.sn'
     
     const photoUrl = victime.value?.photo_principale 
-      ? `${config.public.apiBase}/assets/${victime.value.photo_principale}` 
+      ? `${baseUrl}/api/assets/${victime.value.photo_principale}?width=1200&format=jpg&quality=80&withoutEnlargement=true` 
       : `${baseUrl}/anonyme.png`
     
     const description = victime.value.presentation 
@@ -391,7 +397,7 @@
       : `${victime.value.prenom_nom}, ${victime.value.age ? victime.value.age + ' ans, ' : ''}${victime.value.profession ? victime.value.profession + ', ' : ''}décédé le ${formatDate(victime.value.date_mort)} à ${victime.value.region}${victime.value.commune ? ', ' + victime.value.commune : ''}.`
 
     // URL canonique
-    const canonicalUrl = process.client ? window.location.href : `${baseUrl}/victimes/${slug}`
+    const canonicalUrl = import.meta.client ? window.location.href : `${baseUrl}/victimes/${slug}`
 
     return {
       title: `${victime.value.prenom_nom} - Victime`,
@@ -438,7 +444,7 @@
       script: [
         {
           type: 'application/ld+json',
-          children: JSON.stringify({
+          innerHTML: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Person',
             name: victime.value.prenom_nom,
