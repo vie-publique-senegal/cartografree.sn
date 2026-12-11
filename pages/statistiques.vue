@@ -53,11 +53,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Répartition par région</h2>
         <div class="aspect-[4/3]">
-          <DoughnutChart 
-            v-if="chartData.regions.labels.length > 0"
-            :chartData="chartData.regions"
-            :options="chartOptions.regions"
-          />
+          <ClientOnly v-if="chartData.regions.labels.length > 0">
+            <DoughnutChart
+              :chartData="chartData.regions"
+              :options="chartOptions.regions"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -68,11 +69,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Répartition par année</h2>
         <div class="aspect-[4/3]">
-          <BarChart 
-            v-if="chartData.annees.labels.length > 0"
-            :chartData="chartData.annees"
-            :options="chartOptions.annees"
-          />
+          <ClientOnly v-if="chartData.annees.labels.length > 0">
+            <BarChart
+              :chartData="chartData.annees"
+              :options="chartOptions.annees"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -83,11 +85,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Évolution temporelle</h2>
         <div class="aspect-[4/3]">
-          <LineChart 
-            v-if="chartData.evolution.labels.length > 0"
-            :chartData="chartData.evolution"
-            :options="chartOptions.evolution"
-          />
+          <ClientOnly v-if="chartData.evolution.labels.length > 0">
+            <LineChart
+              :chartData="chartData.evolution"
+              :options="chartOptions.evolution"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -98,11 +101,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Répartition par âge</h2>
         <div class="aspect-[4/3]">
-          <BarChart 
-            v-if="chartData.ages.labels.length > 0"
-            :chartData="chartData.ages"
-            :options="chartOptions.ages"
-          />
+          <ClientOnly v-if="chartData.ages.labels.length > 0">
+            <BarChart
+              :chartData="chartData.ages"
+              :options="chartOptions.ages"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -113,11 +117,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Causes de décès</h2>
         <div class="aspect-[4/3]">
-          <PieChart 
-            v-if="chartData.causes.labels.length > 0"
-            :chartData="chartData.causes"
-            :options="chartOptions.causes"
-          />
+          <ClientOnly v-if="chartData.causes.labels.length > 0">
+            <PieChart
+              :chartData="chartData.causes"
+              :options="chartOptions.causes"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -128,11 +133,12 @@
       <div class="bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Répartition par période de manifestation</h2>
         <div class="aspect-[4/3]">
-          <BarChart 
-            v-if="chartData.periodes.labels.length > 0"
-            :chartData="chartData.periodes"
-            :options="chartOptions.periodes"
-          />
+          <ClientOnly v-if="chartData.periodes.labels.length > 0">
+            <BarChart
+              :chartData="chartData.periodes"
+              :options="chartOptions.periodes"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -143,11 +149,12 @@
       <div class="hidden bg-gradient-to-br from-neutral-950 to-black rounded-2xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.12)] backdrop-blur-xl border border-white/[0.05]">
         <h2 class="text-xl font-medium text-white mb-4">Répartition par profession</h2>
         <div class="aspect-[4/3]">
-          <BarChart 
-            v-if="chartData.professions.labels.length > 0"
-            :chartData="chartData.professions"
-            :options="chartOptions.professions"
-          />
+          <ClientOnly v-if="chartData.professions.labels.length > 0">
+            <BarChart
+              :chartData="chartData.professions"
+              :options="chartOptions.professions"
+            />
+          </ClientOnly>
           <div v-else class="flex items-center justify-center h-full text-neutral-400">
             Aucune donnée disponible
           </div>
@@ -184,11 +191,11 @@
 <script setup lang="ts">
 import { useVictimesStore } from '~/stores/victimes'
 import { DoughnutChart, BarChart, PieChart, LineChart } from 'vue-chart-3'
-import { Chart, registerables } from 'chart.js'
 import { computed, onMounted, ref } from 'vue'
-import { useHead } from 'unhead'
 
-Chart.register(...registerables)
+// Chart.js est enregistré globalement par plugins/chart.js (chart.js/auto).
+// Ne pas importer `chart.js` ici : en SSR, Node le résout en CommonJS et
+// `import { Chart, registerables } from 'chart.js'` fait planter la page (500).
 
 const store = useVictimesStore()
 
@@ -199,7 +206,7 @@ const professionsPourcentages = ref<number[]>([])
 
 // Méta-tags SEO spécifiques à la page de statistiques
 useHead({
-  title: 'Statistiques des victimes - CartograFreeSenegal',
+  title: 'Statistiques des victimes',
   meta: [
     { name: 'description', content: 'Statistiques détaillées sur les victimes de la répression des manifestations politiques au Sénégal entre mars 2021 et février 2024. Analyses par région, âge, cause de décès et période.' },
     { name: 'keywords', content: 'statistiques, victimes, Sénégal, manifestations, répression, données, analyse, régions, âge, causes' },
