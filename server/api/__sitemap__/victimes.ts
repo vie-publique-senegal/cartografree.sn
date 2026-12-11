@@ -27,18 +27,12 @@ export default defineSitemapEventHandler(async () => {
     victimes = (victimesData as { data: VictimeSitemap[] }).data
   } else {
     try {
-      const response = await $fetch<{ data: VictimeSitemap[] }>(
-        `${config.public.apiBase}/items/cartografree_victimes`,
-        {
-          query: {
-            'filter[status]': 'published',
-            sort: 'ordre',
-            limit: -1,
-            fields: 'prenom_nom,date_updated,date_created'
-          },
-          headers: { Authorization: `Bearer ${config.public.apiToken}` }
-        }
-      )
+      const response = await fetchDirectusItems<VictimeSitemap>('cartografree_victimes', {
+        'filter[status]': 'published',
+        sort: 'ordre',
+        limit: -1,
+        fields: 'prenom_nom,date_updated,date_created'
+      })
       victimes = response.data ?? []
     } catch (error) {
       console.error('[sitemap] Erreur lors de la récupération des victimes :', error)
