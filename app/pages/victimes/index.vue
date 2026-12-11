@@ -357,7 +357,7 @@ onMounted(async () => {
   await store.fetchVictimes()
   
   // Générer un sitemap dynamique pour les pages de victimes
-  if (process.client && store.victimes.length > 0) {
+  if (import.meta.client && store.victimes.length > 0) {
     const baseUrl = window.location.origin
     const today = new Date().toISOString().split('T')[0]
     
