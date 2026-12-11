@@ -35,6 +35,12 @@ export default defineNuxtConfig({
     ogImage: true
   },
 
+  sitemap: {
+    // Pages dynamiques (fiches victimes) récupérées depuis Directus
+    sources: ['/api/__sitemap__/victimes'],
+    exclude: ['/actualites/**', '/manifestations/**']
+  },
+
   site: {
     url: 'https://cartografree.sn',
     name: 'CartograFreeSenegal',
