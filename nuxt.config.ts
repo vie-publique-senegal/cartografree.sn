@@ -28,13 +28,6 @@ export default defineNuxtConfig({
     fallback: 'dark'
   },
 
-  seo: {
-    // Module options
-    sitemap: true,
-    robots: true,
-    ogImage: true
-  },
-
   sitemap: {
     // Pages dynamiques (fiches victimes) récupérées depuis Directus
     sources: ['/api/__sitemap__/victimes'],
@@ -50,6 +43,12 @@ export default defineNuxtConfig({
       type: 'Organization'
     },
     twitter: '@cartografreesn'
+  },
+
+  // Les balises og:image sont definies manuellement dans app.head / useHead,
+  // pas de generation d'images OG (evite la dependance native @takumi-rs/core)
+  ogImage: {
+    enabled: false
   },
 
   app: {
