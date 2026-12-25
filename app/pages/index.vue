@@ -65,9 +65,12 @@
               <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-10"></div>
               <div class="absolute inset-0">
                 <div class="w-full h-full">
-                  <img :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/unknown_member.webp'" 
+                  <VictimePhoto
+                       :photo="victime.photo_principale"
                        :alt="victime.prenom_nom"
-                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                       fallback="/unknown_member.webp"
+                       sizes="xs:50vw sm:50vw md:256px"
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
               </div>
               <div class="absolute inset-x-0 bottom-0 z-20 p-2 md:p-4">
@@ -105,14 +108,20 @@
             <l-marker
               v-for="victime in victimesGeoreferencees"
               :key="victime.id"
-              :lat-lng="[victime.localisation!.coordinates[1], victime.localisation!.coordinates[0]]">
+              :lat-lng="[victime.localisation!.coordinates[1], victime.localisation!.coordinates[0]]"
+              @popupopen="marquerPopupOuvert(victime.id)">
               <l-popup :options="{ maxWidth: 300, className: 'custom-popup' }">
                 <div class="w-full cursor-pointer" @click="navigateToVictime(victime)">
                   <div class="relative aspect-[3/2]">
-                    <img 
-                      :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/unknown_member.webp'" 
+                    <!-- Photo chargée seulement à l'ouverture du popup (évite de télécharger toutes les photos de la carte) -->
+                    <VictimePhoto
+                      v-if="popupsOuverts.has(victime.id)"
+                      :photo="victime.photo_principale"
                       :alt="victime.prenom_nom"
-                      class="w-full h-full object-cover rounded-lg">
+                      fallback="/unknown_member.webp"
+                      sizes="300px"
+                      class="w-full h-full object-cover rounded-lg" />
+                    <div v-else class="w-full h-full rounded-lg bg-neutral-800" />
                   </div>
                   <div class="mt-3 space-y-1">
                     <h3 class="text-white font-bold text-base">{{ victime.prenom_nom }}</h3>
@@ -256,7 +265,7 @@ import dayjs from 'dayjs'
 import 'dayjs/locale/fr'
 import { LMap, LTileLayer, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
 import 'leaflet/dist/leaflet.css'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 interface Temoignage {
   id: number
@@ -281,8 +290,13 @@ interface Victime {
   } | null
 }
 
-const config = useRuntimeConfig()
 const store = useVictimesStore()
+
+// Popups de carte déjà ouverts : leur photo n'est chargée qu'à la première ouverture
+const popupsOuverts = ref(new Set<number>())
+const marquerPopupOuvert = (id: number) => {
+  if (!popupsOuverts.value.has(id)) popupsOuverts.value = new Set(popupsOuverts.value).add(id)
+}
 const temoignagesStore = useTemoignagesStore()
 
 // Méta-tags SEO spécifiques à la page d'accueil

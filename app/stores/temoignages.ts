@@ -68,22 +68,13 @@ export const useTemoignagesStore = defineStore('temoignages', {
           return
         }
         
-        // Sinon, faire l'appel API normal
-        const response = await fetch(`${config.public.apiBase}/items/cartografree_temoignages?sort=-date_publication`, {
-          headers: {
-            'Authorization': `Bearer ${config.public.apiToken}`
-          }
-        })
-        
-        if (!response.ok) {
-          throw new Error(`Erreur lors de la récupération des témoignages: ${response.status}`)
-        }
-        
-        const data = await response.json()
+        // Sinon, passer par l'API Nitro (proxy serveur vers Directus)
+        const data = await $fetch<{ data: Temoignage[] }>('/api/temoignages')
         this.temoignages = data.data
       } catch (error: any) {
         console.error('Erreur lors de la récupération des témoignages:', error)
-        this.error = error.message || 'Une erreur est survenue'
+        // Message neutre pour l'utilisateur : le détail technique reste dans la console
+        this.error = 'Impossible de charger les témoignages pour le moment. Veuillez réessayer plus tard.'
         // En cas d'erreur, initialiser avec un tableau vide pour éviter les erreurs
         this.temoignages = []
       } finally {

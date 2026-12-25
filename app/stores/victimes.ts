@@ -150,16 +150,8 @@ export const useVictimesStore = defineStore('victimes', {
           return
         }
         
-        // Sinon, faire l'appel API normal
-        const response = await fetch(`${config.public.apiBase}/items/cartografree_victimes?sort=ordre&filter[status]=published&limit=200&fields=*,temoignages.*`, {
-          headers: {
-            'Authorization': `Bearer ${config.public.apiToken}`
-          }
-        })
-        
-        if (!response.ok) throw new Error('Erreur lors de la récupération des données')
-        
-        const responseData = await response.json()
+        // Sinon, passer par l'API Nitro (proxy serveur vers Directus)
+        const responseData = await $fetch<{ data: any[] }>('/api/victimes')
 
         if (responseData && responseData.data && Array.isArray(responseData.data)) {
           this.victimes = responseData.data.map((victime: any) => ({
@@ -180,7 +172,8 @@ export const useVictimesStore = defineStore('victimes', {
 
       } catch (error) {
         console.error('Erreur lors de la récupération des victimes:', error)
-        this.error = error instanceof Error ? error.message : 'Une erreur est survenue'
+        // Message neutre pour l'utilisateur : le détail technique reste dans la console
+        this.error = 'Impossible de charger les données pour le moment. Veuillez réessayer plus tard.'
         this.statistiquesCalculees = false
       } finally {
         this.loading = false

@@ -69,7 +69,7 @@ const contenu = computed(() => {
   }
   return {
     titre: 'Une erreur est survenue',
-    message: props.error?.statusMessage || 'Impossible d\'afficher cette page.'
+    message: 'Impossible d\'afficher cette page.'
   }
 })
 

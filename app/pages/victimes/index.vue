@@ -207,9 +207,12 @@
               <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent z-10"></div>
               <div class="absolute inset-0">
                 <div class="w-full h-full">
-                  <img :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/anonyme.png'" 
+                  <VictimePhoto
+                       :photo="victime.photo_principale"
                        :alt="victime.prenom_nom"
-                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                       fallback="/anonyme.png"
+                       sizes="xs:50vw sm:50vw md:50vw lg:256px"
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
               </div>
               <!-- Contenu superposé -->
@@ -233,9 +236,12 @@
             <NuxtLink :to="`/victimes/${slugify(victime.prenom_nom)}`" class="block">
               <div class="flex items-center space-x-4">
                 <div class="w-16 h-16 bg-black rounded-xl overflow-hidden flex-shrink-0">
-                  <img :src="victime.photo_principale ? `${config.public.apiBase}/assets/${victime.photo_principale}` : '/unknown_member.webp'" 
+                  <VictimePhoto
+                       :photo="victime.photo_principale"
                        :alt="victime.prenom_nom"
-                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                       fallback="/unknown_member.webp"
+                       sizes="64px"
+                       class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
                 <div class="flex-grow">
                   <h3 class="text-lg font-light text-white tracking-tight mb-1">{{ victime.prenom_nom }}</h3>
@@ -262,7 +268,6 @@ import { computed, ref, onMounted } from 'vue'
 import dayjs from 'dayjs'
 import 'dayjs/locale/fr'
 
-const config = useRuntimeConfig()
 const store = useVictimesStore()
 const vueMode = ref('grid')
 

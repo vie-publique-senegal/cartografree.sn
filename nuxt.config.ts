@@ -3,6 +3,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   modules: [
+    '@nuxt/image',
     '@nuxtjs/tailwindcss',
     '@pinia/nuxt',
     '@nuxtjs/color-mode',
@@ -20,6 +21,17 @@ export default defineNuxtConfig({
       cookie_expires: 28 * 24 * 60 * 60, // 28 jours en secondes
       send_page_view: true
     }
+  },
+
+  // Images Directus optimisées : Directus redimensionne/convertit,
+  // le navigateur ne voit que le proxy Nitro /api/assets (jamais l'URL Directus)
+  image: {
+    provider: 'directus',
+    directus: {
+      baseURL: '/api/assets/'
+    },
+    quality: 75,
+    format: ['webp']
   },
 
   colorMode: {
@@ -82,9 +94,11 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    // Privé (serveur Nitro uniquement) : jamais envoyé au navigateur.
+    // Surchargeable au runtime via NUXT_DIRECTUS_URL / NUXT_DIRECTUS_TOKEN.
+    directusUrl: process.env.DIRECTUS_URL,
+    directusToken: process.env.DIRECTUS_TOKEN,
     public: {
-      apiBase: process.env.DIRECTUS_URL,
-      apiToken: process.env.DIRECTUS_TOKEN,
       siteUrl: 'https://cartografree.sn',
       siteName: 'CartograFreeSenegal',
       siteDescription: 'Mémorial des victimes des manifestations au Sénégal',
